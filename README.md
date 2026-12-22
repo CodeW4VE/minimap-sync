@@ -1,6 +1,23 @@
-# MinimapSync (W4VE fork)
+# MinimapSync
 
-Share minimap waypoints and custom icons through a Fabric server. Clients use Xaero's Minimap or VoxelMap. This is a maintained fork of [Earthcomputer/minimap-sync](https://github.com/Earthcomputer/minimap-sync), under the original MIT license.
+[![Release](https://img.shields.io/github/v/release/CodeW4VE/minimap-sync?label=release)](https://github.com/CodeW4VE/minimap-sync/releases)
+![Minecraft](https://img.shields.io/badge/minecraft-1.21.1%20to%2026.3-62B47A)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+Share minimap waypoints and their icons through a Fabric server. Works with Xaero's Minimap and VoxelMap. This is a maintained fork of [Earthcomputer/minimap-sync](https://github.com/Earthcomputer/minimap-sync).
+
+![One player adds a waypoint with a command, and it appears on the minimap and in the world of another player](docs/img/minimapsync.gif)
+
+*Two players on the same server. One adds a waypoint and the other receives it.*
+
+## Features
+
+- Synchronize waypoint positions, names, colours, descriptions and dimensions.
+- Share PNG icons and choose them in the waypoint editor.
+- Keep private waypoints private and control teleport access on the server.
+- Persist waypoint definitions, icons and teleport settings with the world.
+
+Use `/waypoint` for commands and `/waypoint list` to view the current waypoints. `/waypoint config teleport` controls who may teleport; changing it requires operator level 2.
 
 ## Installation
 
@@ -15,22 +32,9 @@ Download the jar matching Minecraft from [GitHub Releases](https://github.com/Co
 
 These are the compatibility targets used for the builds. JourneyMap integration is not included in this fork. Xaero's World Map is optional; the legacy fork targeted version 1.39.12, and the 26.3 World Map integration has not been tested.
 
-## Features
-
-- Synchronize waypoint positions, names, colours, descriptions and dimensions.
-- Share PNG icons and choose them in the waypoint editor.
-- Keep private waypoints private and control teleport access on the server.
-- Persist waypoint definitions, icons and teleport settings with the world.
-
-Use `/waypoint` for commands and `/waypoint list` to view the current waypoints. `/waypoint config teleport` controls who may teleport; changing it requires operator level 2.
-
 ## Updating
 
-Stop the server, replace the matching jars on the server and clients, and keep the same world and client configuration. Preserve the world's `minimapsync.json` and `minimapsync_icons/` directory. The saved data format and network protocol remain version 5.
-
-Version **1.2.3-w4ve.3** fixes a crash on startup with Xaero's Minimap 25.2.10 on Minecraft 1.21 / 1.21.1: Xaero moved its icon drawing to new classes, and MinimapSync now hooks into those.
-
-Version **1.2.3-w4ve.2** adds native Minecraft 26.3 networking and GUI support, updates Xaero and VoxelMap integrations, and fixes icon actions from the shared selector. It also fixes duplicated Xaero world paths so shared waypoints appear in the active map, avoids a recursive path resolver, and releases custom icon textures when disconnecting.
+Stop the server, replace the jars on the server and on the clients, and keep the world and the client configuration. Waypoints live in the world's `minimapsync.json` and `minimapsync_icons/`. The data format and the network protocol are still version 5. Changes in each version are listed in the [releases](https://github.com/CodeW4VE/minimap-sync/releases).
 
 <!-- modrinth:end -->
 
@@ -44,10 +48,14 @@ python3 tools/multiversion.py
 
 Separate jars are written to `build/multiversion/`. Builds run in isolated directories; the base source targets 1.21.1 and `variants/26.3/` supplies the native port.
 
-## Licencia / Español
+## Español
 
 Fork mantenido de [Earthcomputer/minimap-sync](https://github.com/Earthcomputer/minimap-sync), con licencia [MIT](LICENSE). Copyright © 2022 Earthcomputer.
 
-Instalá MinimapSync y Fabric API en servidor y clientes. Cada cliente también necesita Xaero's Minimap o VoxelMap, usando las versiones de la tabla. El servidor no necesita un minimapa. JourneyMap no está incluido.
+Instala MinimapSync y Fabric API en servidor y clientes. Cada cliente también necesita Xaero's Minimap o VoxelMap, usando las versiones de la tabla. El servidor no necesita un minimapa. JourneyMap no está incluido.
 
-Para actualizar, detené el servidor y reemplazá los jars que correspondan a Minecraft. Conservá el mundo, `minimapsync.json`, `minimapsync_icons/` y la configuración del cliente. El formato de datos y el protocolo siguen en versión 5.
+Para actualizar, detén el servidor y reemplaza los jars que correspondan a Minecraft. Conserva el mundo, `minimapsync.json`, `minimapsync_icons/` y la configuración del cliente. El formato de datos y el protocolo siguen en versión 5.
+
+## License
+
+[MIT](LICENSE). Copyright © 2022 Earthcomputer.
